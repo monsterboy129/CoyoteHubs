@@ -1,1 +1,52 @@
+-- COYOTE SCRIPT - VOLLEYBALL LEGENDS
+-- Copie TUDO e cole no Xeno
 
+_G.Coyote = {
+    spike = false,
+    receive = false,
+    jump = false
+}
+
+local plr = game.Players.LocalPlayer
+
+game:GetService("StarterGui"):SetCore("SendNotification", {
+    Title = "Coyote",
+    Text = "Script carregado! Digite ;help",
+    Duration = 5
+})
+
+plr.Chatted:Connect(function(msg)
+    if msg == ";spike" then
+        _G.Coyote.spike = not _G.Coyote.spike
+        plr:SetSuperChat(true, "[Coyote] Spike: " .. (_G.Coyote.spike and "ON" or "OFF"))
+    end
+    if msg == ";receive" then
+        _G.Coyote.receive = not _G.Coyote.receive
+        plr:SetSuperChat(true, "[Coyote] Receive: " .. (_G.Coyote.receive and "ON" or "OFF"))
+    end
+    if msg == ";jump" then
+        _G.Coyote.jump = not _G.Coyote.jump
+        plr:SetSuperChat(true, "[Coyote] Jump: " .. (_G.Coyote.jump and "ON" or "OFF"))
+    end
+    if msg == ";help" then
+        plr:SetSuperChat(true, "[Coyote] Comandos: ;spike, ;receive, ;jump")
+    end
+end)
+
+while wait(0.1) do
+    pcall(function()
+        local char = plr.Character
+        if not char then return end
+        
+        if _G.Coyote.spike then
+            local ball = workspace:FindFirstChild("Ball")
+            if ball then
+                game:GetService("ReplicatedStorage"):FindFirstChild("Spike"):FireServer(ball)
+            end
+        end
+        
+        if _G.Coyote.jump then
+            char.Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+        end
+    end)
+end
